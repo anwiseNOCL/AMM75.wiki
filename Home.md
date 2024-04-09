@@ -15,7 +15,25 @@ A python notebook, coarsen_amm15_coordinates.ipynb, is in the repository which d
 
 A python notebook, Coarsen_bathy.ipynb, is in the repository which does the following
 
-1. Get the bathymetry used in AMM15. On Jasmin this is 
+1. Get the bathymetry used in AMM15. On Jasmin this is "/gws/nopw/j04/jmmp/jmmp_collab/AMM15/AMM15_BATHY/ADD_NICO_BALTIC_BDY_RIM_SMOOTH_BDY_COPY_CUTAMM15_CORRECTED_EXPANDED_MERGE_GEBCO_DEEP_TO_200-100_EMODNET_TO_10-5_GEBCO_TO_COAST_amm15.bathydepth.co7.cs3x.cs20.nc"
+2. Using the AMM15 and AMM75 coordinates files we conservatively regrid the bathymetry from 1.5 km to 7.5 km. As part of the regridding, if more the half of the AMM15 grid points used to calculate the AMM75 bathymetry are land, then the resulting AMM75 point will be land. If less than half of the AMM15 points are land then the resulting AMM75 bathymetry will be calculated to conserve the volume of water.
+3. Now there was a manual removal of closed bodies of water and smoothing of coastline that looked like they might cause stability issues. This step is not repeatable and is time consuming and therefore not ideal. A more automated process that preserved the fidelity of the coast lines could not be found at this stage (open to suggestions for future reference).
+4. The pathways from the baltic boundary to the Kattegat sea are partially closed during the regridding and need to be openned up.
+5. Set land points to -9999 (not sure this is necessary?)
+6. Save to disk as bathy_meter.nc
+
+**(3) Create the domain_cfg file**
+
+1. On Archer2 download the NEMO 4.0.4 repo
+2. Compile the DOMAINcfg tools 
+3. modify the namelist_cfg to be the same as AMM15, see namelist_cfg in repo
+4. create a slurm submission script (see repo) and create the domain_cfg using the coordinates and bathy_meter netcdf files
+
+**(4) Try running unforced**
+
+1. On Archer2 compile NEMO 4.0.4
+
+(5) Try running with tides only
 
 
 
