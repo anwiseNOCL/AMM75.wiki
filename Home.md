@@ -31,7 +31,25 @@ A python notebook, Coarsen_bathy.ipynb, is in the repository which does the foll
 
 **(4) Try running unforced**
 
-1. On Archer2 compile NEMO 4.0.4
+1. On Archer2 compile NEMO 4.0.4. 
+```
+export NEMO_DIR=$BASE_DIR/nemo_4.0.4 
+export AMM75_DIR=$NEMO_DIR/cfgs/AMM75
+mkdir $AMM75_DIR 
+mkdir $AMM75_DIR/EXP00 
+```
+Add physics on configuration
+`echo 'AMM75 OCE' >> $NEMO_DIR/cfgs/work_cfgs.txt`
+
+Copy the compiler flags file cpp_AMM75.fcm from repo into $AMM75_DIR 
+
+On archer2 I have used the shared cray precompiled xios2, 
+`/work/n01/shared/nemo/XIOS2_Cray/bin/xios_server.exe`
+
+With
+`./makenemo -m X86_ARCHER2-cray -r AMM75 -j 16`
+
+2. Set up the experiment EXP_unforced.
 
 (5) Try running with tides only
 
